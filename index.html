@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/cinema.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 
   <!-- LocalBusiness Structured Data (JSON-LD) -->
@@ -75,11 +76,25 @@
   </script>
 </head>
 <body id="top">
-  <!-- Opening Silver-Mist Veil (Non-Blocking First-Paint Reveal) -->
-  <div class="opening-veil" aria-hidden="true"></div>
+  <!-- Theatrical Opening Curtain (BPM Tempo Rise, Skippable, Auto-Skipped on Hash Links) -->
+  <div class="opening-curtain" id="opening-curtain" role="presentation">
+    <span class="opening-curtain__brand">Dance zone VIVACE</span>
+    <span class="opening-curtain__line" aria-hidden="true"></span>
+    <span class="opening-curtain__bpm" id="opening-bpm">000 BPM — VIVACE</span>
+    <span class="opening-curtain__skip">Tap to Enter</span>
+  </div>
+
+  <!-- Page-Transition Silver Veil -->
+  <div class="transition-veil" id="transition-veil" aria-hidden="true"></div>
+
+  <!-- Real-Time WebGL Liquid Silver Stage -->
+  <canvas class="webgl-stage" id="webgl-stage" aria-hidden="true"></canvas>
 
   <!-- Full-Page Ambient Floating Botanical Petals, Leaves & Silver Sparks -->
   <canvas class="botanical-canvas" id="botanical-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Silver Ring Cursor (Desktop fine pointer only) -->
+  <div class="silver-cursor" id="silver-cursor" aria-hidden="true"></div>
 
   <!-- Gleaming Brushed-Silver Scroll Progress Bar -->
   <div class="scroll-progress" aria-hidden="true">
@@ -126,18 +141,35 @@
         </a>
       </nav>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menu-toggle"
-        aria-expanded="false"
-        aria-controls="mobile-drawer"
-        aria-label="メニューを開く"
-      >
-        <span class="menu-toggle__bar"></span>
-        <span class="menu-toggle__bar"></span>
-        <span class="menu-toggle__bar"></span>
-      </button>
+      <div class="header-controls">
+        <button
+          type="button"
+          class="sound-toggle"
+          id="sound-toggle"
+          aria-pressed="false"
+          aria-label="タップ効果音のON/OFF切替"
+        >
+          <span class="sound-toggle__bars" aria-hidden="true">
+            <span class="sound-toggle__bar"></span>
+            <span class="sound-toggle__bar"></span>
+            <span class="sound-toggle__bar"></span>
+          </span>
+          <span class="sound-toggle__label">SOUND OFF</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="メニューを開く"
+        >
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -282,6 +314,135 @@
       </div>
     </section>
 
+    <!-- 1.5 スクロール連動 4幕シネマ (#cinema-story) -->
+    <section class="cinema-story" id="cinema-story" aria-label="Dance zone VIVACE 4幕ストーリー">
+      <div class="cinema-stage">
+        <div class="cinema-kinetic-word" aria-hidden="true">VIVACE — JOY OF DANCE</div>
+
+        <!-- ACT I -->
+        <div class="cinema-act is-active">
+          <div class="cinema-act__frame">
+            <img
+              src="assets/images/hero-joy.jpg"
+              alt="笑顔で踊る三上哲史とジャスミヤ"
+              width="1400"
+              height="975"
+              loading="lazy"
+            />
+          </div>
+          <div class="cinema-act__copy">
+            <span class="cinema-act__num">ACT I — JOY</span>
+            <h2 class="cinema-act__title">音楽が流れた瞬間、<br />心がほどける。</h2>
+            <span class="cinema-act__line" aria-hidden="true"></span>
+            <p class="cinema-act__desc">
+              社交ダンスは、ただステップを覚えるだけではありません。音楽に合わせて身体を動かす心地よさが、日常に自然な笑顔をもたらします。
+            </p>
+          </div>
+        </div>
+
+        <!-- ACT II -->
+        <div class="cinema-act">
+          <div class="cinema-act__frame">
+            <img
+              src="assets/images/reason-beginner.jpg"
+              alt="笑顔でマンツーマンレッスンを楽しむ生徒様"
+              width="1000"
+              height="712"
+              loading="lazy"
+            />
+          </div>
+          <div class="cinema-act__copy">
+            <span class="cinema-act__num">ACT II — FIRST STEP</span>
+            <h2 class="cinema-act__title">ダンスが初めてでも、<br />一歩目から笑顔に。</h2>
+            <span class="cinema-act__line" aria-hidden="true"></span>
+            <p class="cinema-act__desc">
+              お一人で始められる方がほとんど。手を取り合ってリズムを感じるうちに、「私にも踊れる！」という嬉しい発見が待っています。
+            </p>
+          </div>
+        </div>
+
+        <!-- ACT III -->
+        <div class="cinema-act">
+          <div class="cinema-act__frame">
+            <img
+              src="assets/images/real-dance-studio.jpg"
+              alt="明るく開放的なスタジオで踊る生徒様と講師"
+              width="1100"
+              height="791"
+              loading="lazy"
+            />
+          </div>
+          <div class="cinema-act__copy">
+            <span class="cinema-act__num">ACT III — SPACE</span>
+            <h2 class="cinema-act__title">光と鏡と植物が包む、<br />大人のための空間。</h2>
+            <span class="cinema-act__line" aria-hidden="true"></span>
+            <p class="cinema-act__desc">
+              JR大久保駅から徒歩2分。モールテックスの質感と柔らかな自然光が広がるスタジオで、姿勢も心もすっと整います。
+            </p>
+          </div>
+        </div>
+
+        <!-- ACT IV -->
+        <div class="cinema-act">
+          <div class="cinema-act__frame">
+            <img
+              src="assets/images/couple-ballroom.jpg"
+              alt="三上哲史とジャスミヤの美しいボールルームホールド"
+              width="725"
+              height="1000"
+              loading="lazy"
+            />
+          </div>
+          <div class="cinema-act__copy">
+            <span class="cinema-act__num">ACT IV — VIVACE</span>
+            <h2 class="cinema-act__title">踊るたびに、<br />まいにちが美しく輝く。</h2>
+            <span class="cinema-act__line" aria-hidden="true"></span>
+            <p class="cinema-act__desc">
+              「VIVACE＝活き活きと」。関西トップクラスのプロと一緒に、心踊る新しい毎日をここから始めましょう。
+            </p>
+          </div>
+        </div>
+
+        <!-- Cinema HUD: Metronome Pendulum & Live BPM -->
+        <div class="cinema-hud" aria-hidden="true">
+          <div class="cinema-hud__metronome">
+            <span class="cinema-hud__pendulum"></span>
+          </div>
+          <div class="cinema-hud__bpm">
+            TEMPO <strong data-cinema-bpm>88</strong> BPM
+          </div>
+        </div>
+
+        <!-- Chapter Dots & Vertical Progress -->
+        <div class="cinema-nav" aria-label="シネマチャプター切替">
+          <div class="cinema-progress" aria-hidden="true">
+            <span class="cinema-progress__fill"></span>
+          </div>
+          <button type="button" class="cinema-nav__dot is-active" aria-label="第1幕へ"></button>
+          <button type="button" class="cinema-nav__dot" aria-label="第2幕へ"></button>
+          <button type="button" class="cinema-nav__dot" aria-label="第3幕へ"></button>
+          <button type="button" class="cinema-nav__dot" aria-label="第4幕へ"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.6 マニフェスト・スクロール点灯 (#manifesto-stage) -->
+    <section class="manifesto-stage" id="manifesto-stage" aria-label="Dance zone VIVACE の想い">
+      <div class="manifesto-sticky">
+        <p class="manifesto__eyebrow">OUR PHILOSOPHY — VIVACE</p>
+        <div class="manifesto__lines">
+          <p class="manifesto__phrase">もっと日常に、ココロ踊る瞬間を。</p>
+          <p class="manifesto__phrase">ダンスは特別な人だけのものではありません。</p>
+          <p class="manifesto__phrase">年齢や経験に関係なく、いつからでも始められる。</p>
+          <p class="manifesto__phrase">「ここへ来ると元気になれる」「ダンスを始めてよかった」</p>
+          <p class="manifesto__phrase">そんな笑顔が自然と生まれる場所でありたい。</p>
+        </div>
+        <div class="manifesto__meter" aria-hidden="true">
+          <span class="manifesto__meter-fill"></span>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. 選ばれる理由 -->
     <section class="section" id="reasons">
       <div class="container">
@@ -289,7 +450,7 @@
           <div>
             <span class="section-num-bg" aria-hidden="true">01</span>
             <span class="section-en">WHY CHOOSE VIVACE</span>
-            <h2 class="section-title">選ばれる理由</h2>
+            <h2 class="section-title split-chars">選ばれる理由</h2>
           </div>
           <p class="section-lead">
             「VIVACE」は音楽用語で「活き活きと・快活に」という意味。<br />
@@ -382,13 +543,112 @@
       </div>
     </section>
 
+    <!-- 2.5 数字のカウントアップ帯 (.spec-metrics) -->
+    <section class="spec-metrics" aria-label="Dance zone VIVACE の特徴データ">
+      <div class="container">
+        <div class="spec-metrics__grid">
+          <div class="spec-metric reveal" data-tilt>
+            <p class="spec-metric__value">
+              <span data-count-to="40">40</span><span class="spec-metric__unit">分</span>
+            </p>
+            <p class="spec-metric__label">無料マンツーマン体験</p>
+          </div>
+          <div class="spec-metric reveal" data-tilt>
+            <p class="spec-metric__value">
+              <span data-count-to="0">0</span><span class="spec-metric__unit">円</span>
+            </p>
+            <p class="spec-metric__label">入会金・月会費</p>
+          </div>
+          <div class="spec-metric reveal" data-tilt>
+            <p class="spec-metric__value">
+              <span data-count-to="2">2</span><span class="spec-metric__unit">分</span>
+            </p>
+            <p class="spec-metric__label">JR大久保駅 徒歩</p>
+          </div>
+          <div class="spec-metric reveal" data-tilt>
+            <p class="spec-metric__value">
+              <span data-count-to="2250" data-count-comma="true">2,250</span><span class="spec-metric__unit">円</span>
+            </p>
+            <p class="spec-metric__label">入門コース 1回あたり</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.6 水平キネティック・フィルムストリップ型ギャラリー (#filmstrip-gallery) -->
+    <section class="filmstrip-gallery" id="filmstrip-gallery" aria-label="スタジオ風景ギャラリー">
+      <div class="filmstrip__sticky">
+        <div class="filmstrip__bg-type" aria-hidden="true">DANCE ZONE VIVACE</div>
+        <div class="filmstrip__head">
+          <span class="section-en">STUDIO GALLERY</span>
+          <h2 class="section-title split-chars">スタジオの日常</h2>
+        </div>
+        <div class="filmstrip__track">
+          <figure class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/hero-joy.jpg" alt="笑顔で踊る講師陣" width="1400" height="975" loading="lazy" />
+            </div>
+            <figcaption class="filmstrip-card__meta">
+              <span class="filmstrip-card__num">01</span>
+              <span class="filmstrip-card__title">心踊る笑顔</span>
+            </figcaption>
+          </figure>
+          <figure class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/reason-beginner.jpg" alt="初心者マンツーマンレッスン" width="1000" height="712" loading="lazy" />
+            </div>
+            <figcaption class="filmstrip-card__meta">
+              <span class="filmstrip-card__num">02</span>
+              <span class="filmstrip-card__title">やさしいマンツーマン</span>
+            </figcaption>
+          </figure>
+          <figure class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/real-dance-studio.jpg" alt="鏡前で楽しく踊るレッスン" width="1100" height="791" loading="lazy" />
+            </div>
+            <figcaption class="filmstrip-card__meta">
+              <span class="filmstrip-card__num">03</span>
+              <span class="filmstrip-card__title">開放的なフロア</span>
+            </figcaption>
+          </figure>
+          <figure class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/real-group-smile.jpg" alt="和やかなグループレッスン" width="1100" height="733" loading="lazy" />
+            </div>
+            <figcaption class="filmstrip-card__meta">
+              <span class="filmstrip-card__num">04</span>
+              <span class="filmstrip-card__title">仲間と楽しむグループ</span>
+            </figcaption>
+          </figure>
+          <figure class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/couple-duo.jpg" alt="モールテックス受付でお出迎え" width="1100" height="783" loading="lazy" />
+            </div>
+            <figcaption class="filmstrip-card__meta">
+              <span class="filmstrip-card__num">05</span>
+              <span class="filmstrip-card__title">笑顔のお出迎え</span>
+            </figcaption>
+          </figure>
+          <figure class="filmstrip-card" data-tilt>
+            <div class="filmstrip-card__img">
+              <img src="assets/images/real-studio-flower.jpg" alt="スタジオ内のドライフラワー" width="675" height="900" loading="lazy" />
+            </div>
+            <figcaption class="filmstrip-card__meta">
+              <span class="filmstrip-card__num">06</span>
+              <span class="filmstrip-card__title">花とグレーの空間</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. レッスンと料金 -->
     <section class="section section--surface" id="lessons">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-num-bg" aria-hidden="true">02</span>
           <span class="section-en">LESSONS &amp; PRICING</span>
-          <h2 class="section-title">レッスンと料金</h2>
+          <h2 class="section-title split-chars">レッスンと料金</h2>
           <p class="section-lead">
             わかりやすく、続けやすい料金体系です。<br />
             ご自身のペースや目的に合わせてお選びいただけます。
@@ -428,7 +688,7 @@
 
         <!-- 料金カード 4種 -->
         <div class="pricing-grid">
-          <article class="price-card reveal">
+          <article class="price-card reveal" data-tilt>
             <div>
               <div class="price-card__header">
                 <p class="price-card__kicker">はじめての方に</p>
@@ -445,7 +705,7 @@
             <p class="price-card__meta">4回分チケット制（お好きな日時で受講可能）</p>
           </article>
 
-          <article class="price-card reveal">
+          <article class="price-card reveal" data-tilt>
             <div>
               <div class="price-card__header">
                 <p class="price-card__kicker">基本の種目に挑戦</p>
@@ -462,7 +722,7 @@
             <p class="price-card__meta">8回分カード制（お好きな日時で受講可能）</p>
           </article>
 
-          <article class="price-card reveal">
+          <article class="price-card reveal" data-tilt>
             <div>
               <div class="price-card__header">
                 <p class="price-card__kicker">1対1でじっくり上達</p>
@@ -1480,6 +1740,18 @@
           </p>
         </div>
 
+        <!-- スタジオ・ライトモード切替（背景空気感のみ・写真色調は無加工維持） -->
+        <div class="studio-light-bar reveal" id="studio-light-bar" data-active-mood="silver">
+          <div class="studio-light-switcher" id="studio-light-switcher" role="group" aria-label="スタジオの光の雰囲気切替">
+            <button type="button" class="light-pill" data-mood="morning" aria-pressed="false">朝の光 10:00</button>
+            <button type="button" class="light-pill is-active" data-mood="silver" aria-pressed="true">シルバー正午 14:00</button>
+            <button type="button" class="light-pill" data-mood="evening" aria-pressed="false">夕暮れモールテックス 19:00</button>
+          </div>
+          <p class="studio-light-bar__caption" id="studio-mood-caption">
+            14:00 — 澄んだ白銀の明かりと鏡の奥行きが最も冴える時間。
+          </p>
+        </div>
+
         <div class="access-grid">
           <div class="access-info-card reveal">
             <dl class="access-dl">
@@ -1641,7 +1913,12 @@
     </a>
   </div>
 
+  <script src="js/webgl-stage.js" defer></script>
   <script src="js/botanical.js" defer></script>
+  <script src="js/cinema-scroll.js" defer></script>
+  <script src="js/beyond-apple.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/spatial3d.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

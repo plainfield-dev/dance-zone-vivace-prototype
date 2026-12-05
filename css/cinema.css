@@ -18,7 +18,7 @@
 }
 
 /* 2. Theatrical Opening Curtain (#opening-curtain)
-   Replaces static veil with BPM tempo rise + gleaming silver hairline
+   One-stroke calligraphic V-logo signature (exact original trace) + subtle BPM
    -------------------------------------------------------------------------- */
 .opening-curtain {
   position: fixed;
@@ -28,10 +28,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.15rem;
+  gap: 0.95rem;
   background-color: var(--color-mortex-deep);
   background-image:
-    linear-gradient(155deg, rgba(22, 24, 27, 0.84) 0%, rgba(36, 39, 44, 0.86) 100%),
+    linear-gradient(155deg, rgba(22, 24, 27, 0.86) 0%, rgba(36, 39, 44, 0.88) 100%),
     url("../assets/images/real-mortex-dark.jpg");
   background-size: cover;
   background-position: center;
@@ -50,28 +50,77 @@
   pointer-events: none;
 }
 
+.opening-curtain__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(148px, 42vw, 220px);
+  margin-bottom: 0.25rem;
+}
+
+.opening-curtain__v-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(235, 240, 246, 0.24));
+}
+
+@keyframes openingVStrokeDraw {
+  from {
+    stroke-dashoffset: 102;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.opening-v-stroke {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  animation-name: openingVStrokeDraw;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.32, 0.04, 0.22, 1);
+}
+
+.opening-v-stroke--1 {
+  animation-duration: 0.3s;
+  animation-delay: 0.02s;
+}
+
+.opening-v-stroke--2 {
+  animation-duration: 0.34s;
+  animation-delay: 0.28s;
+}
+
+.opening-v-stroke--3 {
+  animation-duration: 0.82s;
+  animation-delay: 0.58s;
+}
+
 .opening-curtain__brand {
   font-family: var(--font-en);
-  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  font-size: clamp(1.25rem, 3.6vw, 1.85rem);
   font-weight: 500;
   letter-spacing: 0.24em;
   color: var(--color-white);
 }
 
 .opening-curtain__line {
-  width: min(260px, 68vw);
-  height: 2px;
+  width: min(210px, 56vw);
+  height: 1.5px;
   background: var(--silver-metallic);
   background-size: 240% 100%;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
   animation: silverGleamFlow 2.2s ease-in-out infinite;
 }
 
 .opening-curtain__bpm {
   font-family: var(--font-en);
-  font-size: 1rem;
-  letter-spacing: 0.26em;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
   color: var(--color-silver);
+  opacity: 0.72;
   font-variant-numeric: tabular-nums;
 }
 

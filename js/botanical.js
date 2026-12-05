@@ -127,6 +127,7 @@
   }
 
   let tick = 0;
+  const heroFrame = document.querySelector(".hero-photo-frame");
 
   function render() {
     tick += 1;
@@ -134,6 +135,25 @@
 
     // Smooth decay of scroll breeze boost
     scrollBoost *= 0.92;
+
+    // Clip out .hero-photo-frame so zero sparkles/petals overlap the hero photo
+    ctx.save();
+    if (heroFrame) {
+      const rect = heroFrame.getBoundingClientRect();
+      if (
+        rect.width > 0 &&
+        rect.height > 0 &&
+        rect.bottom > 0 &&
+        rect.top < height &&
+        rect.right > 0 &&
+        rect.left < width
+      ) {
+        ctx.beginPath();
+        ctx.rect(0, 0, width, height);
+        ctx.rect(rect.left, rect.top, rect.width, rect.height);
+        ctx.clip("evenodd");
+      }
+    }
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
@@ -163,6 +183,8 @@
       }
       ctx.restore();
     }
+
+    ctx.restore();
 
     rafId = window.requestAnimationFrame(render);
   }

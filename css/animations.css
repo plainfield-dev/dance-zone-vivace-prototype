@@ -138,22 +138,9 @@
 }
 
 .hero-photo-frame::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 42%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.34) 50%,
-    transparent 100%
-  );
-  z-index: 2;
-  pointer-events: none;
-  animation: photoSilverSweep 9.5s var(--ease-editorial) 1.6s infinite;
-  will-change: transform, opacity;
+  display: none;
+  content: none;
+  animation: none;
 }
 
 /* Hero Masked Headline Line Reveal (Slow & Grand: 1.2s) */

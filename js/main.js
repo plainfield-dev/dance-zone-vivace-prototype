@@ -21,9 +21,12 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  // 0A. Theatrical Opening Curtain (~1.45s, skippable, auto-skipped on hash links)
+  // 0A. Theatrical Opening Curtain (One-stroke V Logo ~1.40s draw, skippable, auto-skipped on hash links)
   if (openingCurtain) {
+    let curtainDone = false;
     function dismissCurtain() {
+      if (curtainDone) return;
+      curtainDone = true;
       openingCurtain.classList.add("is-done");
     }
 
@@ -31,22 +34,8 @@
       dismissCurtain();
     } else {
       openingCurtain.addEventListener("click", dismissCurtain, { once: true });
-      const bpmStart = performance.now();
-      const bpmDur = 980;
-      function stepBpm(now) {
-        const t = Math.min(1, (now - bpmStart) / bpmDur);
-        const eased = 1 - Math.pow(1 - t, 3);
-        const val = String(Math.round(eased * 120)).padStart(3, "0");
-        if (openingBpm) openingBpm.textContent = val + " BPM — VIVACE";
-        if (t < 1) {
-          window.requestAnimationFrame(stepBpm);
-        } else {
-          window.setTimeout(dismissCurtain, 260);
-        }
-      }
-      window.requestAnimationFrame(stepBpm);
-      // Failsafe dismissal
-      window.setTimeout(dismissCurtain, 1750);
+      // V-logo one-stroke completes at 1.40s; hold briefly so completed signature shines
+      window.setTimeout(dismissCurtain, 1850);
     }
   }
 

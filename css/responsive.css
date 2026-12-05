@@ -179,10 +179,21 @@
     padding: 2rem 1.25rem;
   }
 
-  .reservation-cta-group .btn {
+  .reservation-cta-group .btn,
+  .mobile-drawer__cta .btn,
+  .hero-actions .btn,
+  .flow-cta-wrap .btn {
     width: 100%;
-    padding-inline: 1.25rem;
-    font-size: 1rem;
+    padding-inline: 1rem;
+    font-size: 0.9375rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .reservation-phone__link {
+    font-size: 1.375rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
   }
 
   .faq-panel__inner {

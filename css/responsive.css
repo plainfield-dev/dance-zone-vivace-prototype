@@ -154,28 +154,19 @@
   }
 
   .hero-photo-frame {
-    aspect-ratio: 4 / 4.2;
+    aspect-ratio: 4 / 3.3;
   }
 
   .hero-photo-frame img {
-    object-position: center 15%;
+    object-position: center 20%;
   }
 
   .hero-botanical-inset {
-    left: 0.75rem;
-    right: auto;
-    top: 0.75rem;
-    width: 96px;
-    padding: 4px;
-  }
-
-  .hero-botanical-inset__cap {
-    font-size: 0.625rem;
-    padding-top: 3px;
+    display: none;
   }
 
   .hero-scroll-cue {
-    margin-top: 1.75rem;
+    margin-top: 1.5rem;
   }
 
   .hero-caption-card {

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -232,28 +232,32 @@
     <!-- 2. 選ばれる理由 -->
     <section class="section" id="reasons">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-en">WHY CHOOSE VIVACE</span>
-          <h2 class="section-title">選ばれる理由</h2>
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-num-bg" aria-hidden="true">01</span>
+            <span class="section-en">WHY CHOOSE VIVACE</span>
+            <h2 class="section-title">選ばれる理由</h2>
+          </div>
           <p class="section-lead">
             「VIVACE」は音楽用語で「活き活きと・快活に」という意味。<br />
             年齢やダンス経験を問わず、ここへ来ると自然と笑顔になれる場所を目指しています。
           </p>
         </div>
 
-        <div class="reasons-grid">
-          <article class="reason-card reveal">
+        <div class="reasons-editorial">
+          <!-- 01: Featured Asymmetric Overlap -->
+          <article class="reason-feature reveal">
             <div class="reason-card__media">
               <img
                 src="assets/images/reason-beginner.jpg"
                 alt="笑顔でマンツーマンレッスンを楽しむ生徒様と講師"
-                width="1000"
-                height="667"
+                width="880"
+                height="627"
                 loading="lazy"
               />
-              <span class="reason-card__num">01</span>
             </div>
-            <div class="reason-card__body">
+            <div class="reason-feature__panel">
+              <span class="reason-editorial-num">01</span>
               <h3 class="reason-card__title">初心者・未経験者大歓迎。<br />お一人でも安心して始められます</h3>
               <p class="reason-card__text">
                 通われている方のほとんどがお一人でのスタートです。「自分にも踊れる！」という喜びを感じていただけるよう、お一人おひとりのペースに合わせて基礎から丁寧にサポートいたします。
@@ -261,56 +265,60 @@
             </div>
           </article>
 
-          <article class="reason-card reveal">
-            <div class="reason-card__media">
-              <img
-                src="assets/images/hero-1.jpg"
-                alt="関西トップクラスのプロ講師による美しいホールド"
-                width="667"
-                height="1000"
-                loading="lazy"
-              />
-              <span class="reason-card__num">02</span>
-            </div>
-            <div class="reason-card__body">
-              <h3 class="reason-card__title">関西トップクラスの現役プロが<br />直接わかりやすく指導</h3>
-              <p class="reason-card__text">
-                関西チャンピオン6年連続・全日本ファイナリストの代表・三上哲史とジャスミヤが直接レッスン。姿勢が美しくなる身体の使い方から、経験者向けのワンランク上の表現まで幅広く対応します。
-              </p>
-            </div>
-          </article>
+          <!-- 02 & 03: Staggered Tall Portrait + Wide Studio Pair -->
+          <div class="reason-duo">
+            <article class="reason-card reveal">
+              <div class="reason-card__media reason-card__media--tall">
+                <img
+                  src="assets/images/hero-1.jpg"
+                  alt="関西トップクラスのプロ講師による美しいホールド"
+                  width="667"
+                  height="880"
+                  loading="lazy"
+                />
+              </div>
+              <div class="reason-card__body">
+                <span class="reason-editorial-num">02</span>
+                <h3 class="reason-card__title">関西トップクラスの現役プロが<br />直接わかりやすく指導</h3>
+                <p class="reason-card__text">
+                  関西チャンピオン6年連続・全日本ファイナリストの代表・三上哲史とジャスミヤが直接レッスン。姿勢が美しくなる身体の使い方から、経験者向けのワンランク上の表現まで幅広く対応します。
+                </p>
+              </div>
+            </article>
 
-          <article class="reason-card reveal">
-            <div class="reason-card__media">
-              <img
-                src="assets/images/reason-studio.jpg"
-                alt="自然光が差し込む明るく清潔なDance zone VIVACEのスタジオフロア"
-                width="1000"
-                height="667"
-                loading="lazy"
-              />
-              <span class="reason-card__num">03</span>
-            </div>
-            <div class="reason-card__body">
-              <h3 class="reason-card__title">JR大久保駅 徒歩2分。<br />明るく開放的なスタジオ空間</h3>
-              <p class="reason-card__text">
-                駅近の好立地なので、お買い物やお仕事帰り、雨の日でも無理なく通えます。自然光が入る清潔で落ち着いたスタジオには更衣室も完備しており、心地よくリフレッシュできます。
-              </p>
-            </div>
-          </article>
+            <article class="reason-card reveal">
+              <div class="reason-card__media reason-card__media--wide">
+                <img
+                  src="assets/images/reason-studio.jpg"
+                  alt="自然光が差し込む明るく清潔なDance zone VIVACEのスタジオフロア"
+                  width="1000"
+                  height="667"
+                  loading="lazy"
+                />
+              </div>
+              <div class="reason-card__body">
+                <span class="reason-editorial-num">03</span>
+                <h3 class="reason-card__title">JR大久保駅 徒歩2分。<br />明るく開放的なスタジオ空間</h3>
+                <p class="reason-card__text">
+                  駅近の好立地なので、お買い物やお仕事帰り、雨の日でも無理なく通えます。自然光が入る清潔で落ち着いたスタジオには更衣室も完備しており、心地よくリフレッシュできます。
+                </p>
+              </div>
+            </article>
+          </div>
 
-          <article class="reason-card reveal">
+          <!-- 04: Reversed Asymmetric Overlap -->
+          <article class="reason-feature reason-feature--reverse reveal">
             <div class="reason-card__media">
               <img
                 src="assets/images/group-class.jpg"
                 alt="幅広い年代の生徒様が和やかに踊るグループレッスンの風景"
-                width="1000"
-                height="670"
+                width="920"
+                height="603"
                 loading="lazy"
               />
-              <span class="reason-card__num">04</span>
             </div>
-            <div class="reason-card__body">
+            <div class="reason-feature__panel">
+              <span class="reason-editorial-num">04</span>
               <h3 class="reason-card__title">仲間と広がる楽しさ。<br />グループクラスやパーティーも充実</h3>
               <p class="reason-card__text">
                 和やかなグループレッスンに加え、不定期でホームパーティーや発表会も開催。素敵な音楽と仲間との交流を通して、毎日にハリと輝きが生まれます。
@@ -325,6 +333,7 @@
     <section class="section section--surface" id="lessons">
       <div class="container">
         <div class="section-header reveal">
+          <span class="section-num-bg" aria-hidden="true">02</span>
           <span class="section-en">LESSONS &amp; PRICING</span>
           <h2 class="section-title">レッスンと料金</h2>
           <p class="section-lead">
@@ -340,8 +349,8 @@
 
         <!-- 体験レッスン ハイライト -->
         <div class="trial-highlight reveal">
-          <div>
-            <span class="trial-highlight__tag">まずはお試しから</span>
+          <div class="trial-highlight__info">
+            <span class="trial-highlight__tag">First Trial Lesson</span>
             <h3 class="trial-highlight__title">マンツーマン体験レッスン</h3>
             <p class="trial-highlight__desc">
               社交ダンスが初めての方も、簡単なパーティーダンス（ブルース・ジルバ）に楽しく挑戦できます。動きやすい普段着でお越しください。室内履き・スカートの無料レンタルもございます。
@@ -354,7 +363,7 @@
               href="https://line.me/R/ti/p/@dancezonevivace"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn--primary"
+              class="btn btn--light"
             >
               <span class="line-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
@@ -447,9 +456,12 @@
     <!-- 4. 体験レッスンの流れ（3ステップ） -->
     <section class="section" id="flow">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-en">TRIAL LESSON FLOW</span>
-          <h2 class="section-title">体験レッスンの流れ</h2>
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-num-bg" aria-hidden="true">03</span>
+            <span class="section-en">TRIAL LESSON FLOW</span>
+            <h2 class="section-title">体験レッスンの流れ</h2>
+          </div>
           <p class="section-lead">
             ご予約から体験まで、かんたん3ステップ。<br />
             特別な準備はいりませんので、どうぞお気軽にお越しください。
@@ -476,17 +488,18 @@
 
         <div class="flow-steps">
           <article class="step-card reveal">
+            <span class="step-card__num" aria-hidden="true">01</span>
             <div class="step-card__media">
               <img
                 src="assets/images/hero-2.jpg"
                 alt="スタジオのフロアに並ぶ社交ダンスシューズ"
                 width="667"
-                height="1000"
+                height="830"
                 loading="lazy"
               />
-              <span class="step-card__badge">STEP 01</span>
             </div>
             <div class="step-card__body">
+              <p class="step-card__kicker">STEP 01</p>
               <h3 class="step-card__title">公式LINEで体験レッスンをご予約</h3>
               <p class="step-card__text">
                 公式LINE（@dancezonevivace）をお友達登録のうえ、「お名前」と「ご希望の日時」をメッセージでお送りください。24時間以内にご返信いたします。
@@ -495,17 +508,18 @@
           </article>
 
           <article class="step-card reveal">
+            <span class="step-card__num" aria-hidden="true">02</span>
             <div class="step-card__media">
               <img
                 src="assets/images/couple-duo.jpg"
                 alt="受付カウンターで笑顔でお出迎えする三上哲史とジャスミヤ"
-                width="1200"
-                height="800"
+                width="1056"
+                height="752"
                 loading="lazy"
               />
-              <span class="step-card__badge">STEP 02</span>
             </div>
             <div class="step-card__body">
+              <p class="step-card__kicker">STEP 02</p>
               <h3 class="step-card__title">ご来店・笑顔でお出迎え</h3>
               <p class="step-card__text">
                 JR大久保駅から徒歩2分、水田ビルの3階へ。カウンターで講師が笑顔でお出迎えいたします。更衣室もございますので、お着替えもご安心ください。
@@ -514,17 +528,18 @@
           </article>
 
           <article class="step-card reveal">
+            <span class="step-card__num" aria-hidden="true">03</span>
             <div class="step-card__media">
               <img
                 src="assets/images/reason-party.jpg"
                 alt="講師が優しく手を取って進めるマンツーマン体験レッスン"
-                width="1000"
-                height="667"
+                width="900"
+                height="626"
                 loading="lazy"
               />
-              <span class="step-card__badge">STEP 03</span>
             </div>
             <div class="step-card__body">
+              <p class="step-card__kicker">STEP 03</p>
               <h3 class="step-card__title">40分体験レッスンスタート</h3>
               <p class="step-card__text">
                 ご自身のペースでゆっくり一歩ずつ。簡単なパーティーダンス（ブルース・ジルバ）を音楽に合わせて体験していただけます。終了後はご質問やご相談もお気軽にどうぞ。
@@ -553,6 +568,7 @@
     <section class="section section--surface" id="instructors">
       <div class="container">
         <div class="section-header reveal">
+          <span class="section-num-bg" aria-hidden="true">04</span>
           <span class="section-en">INSTRUCTORS</span>
           <h2 class="section-title">先生紹介</h2>
           <p class="section-lead">
@@ -568,16 +584,17 @@
               <img
                 src="assets/images/instructor-mikami.jpg"
                 alt="Dance zone VIVACE 代表・三上 哲史"
-                width="636"
-                height="900"
+                width="597"
+                height="855"
                 loading="lazy"
               />
             </div>
-            <div class="instructor-card__body">
+            <div class="instructor-card__nameplate">
               <p class="instructor-card__role">代表 ／ JBDF公認講師</p>
               <h3 class="instructor-card__name">三上 哲史</h3>
               <span class="instructor-card__en">Satoshi Mikami</span>
-
+            </div>
+            <div class="instructor-card__body">
               <ul class="instructor-card__awards">
                 <li>関西アマチュアチャンピオン 6年連続</li>
                 <li>JBDF全日本アマチュア選手権ファイナリスト</li>
@@ -607,16 +624,17 @@
               <img
                 src="assets/images/instructor-jasmiya.jpg"
                 alt="Dance zone VIVACE 講師・ジャスミヤ"
-                width="636"
-                height="900"
+                width="597"
+                height="855"
                 loading="lazy"
               />
             </div>
-            <div class="instructor-card__body">
+            <div class="instructor-card__nameplate">
               <p class="instructor-card__role">講師 ／ JBDF公認講師</p>
               <h3 class="instructor-card__name">ジャスミヤ</h3>
               <span class="instructor-card__en">Jasmiya</span>
-
+            </div>
+            <div class="instructor-card__body">
               <ul class="instructor-card__awards">
                 <li>関西アマチュアチャンピオン</li>
                 <li>JBDF全日本アマチュア選手権ファイナリスト</li>
@@ -645,15 +663,21 @@
 
     <!-- 6. よくある質問 -->
     <section class="section" id="faq">
-      <div class="container container--narrow">
-        <div class="section-header reveal">
-          <span class="section-en">FAQ</span>
-          <h2 class="section-title">よくある質問</h2>
-          <p class="section-lead">
-            初めての方からよくいただくご質問をまとめました。<br />
-            このほか気になることがあれば、LINEやお電話でお気軽にお尋ねください。
-          </p>
-        </div>
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-sticky">
+            <div class="section-header section-header--left reveal">
+              <span class="section-num-bg" aria-hidden="true">05</span>
+              <span class="section-en">FAQ</span>
+              <h2 class="section-title">よくある質問</h2>
+              <p class="section-lead">
+                初めての方からよくいただくご質問をまとめました。<br />
+                このほか気になることがあれば、LINEやお電話でお気軽にお尋ねください。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-content">
 
         <!-- レッスンに関して -->
         <div class="faq-group reveal">
@@ -888,6 +912,8 @@
               </div>
             </div>
           </div>
+          </div>
+          </div>
         </div>
       </div>
     </section>
@@ -895,9 +921,12 @@
     <!-- 7. アクセス -->
     <section class="section section--surface" id="access">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-en">ACCESS</span>
-          <h2 class="section-title">アクセス</h2>
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-num-bg" aria-hidden="true">06</span>
+            <span class="section-en">ACCESS</span>
+            <h2 class="section-title">アクセス</h2>
+          </div>
           <p class="section-lead">
             JR神戸線「大久保駅」から徒歩2分。<br />
             駅近で分かりやすく、通いやすい立地です。

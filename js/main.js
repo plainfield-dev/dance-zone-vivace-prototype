@@ -100,7 +100,7 @@
 
   // 4. Staggered Scroll-Reveal (IntersectionObserver, once-only)
   const staggerContainers = document.querySelectorAll(
-    ".reasons-grid, .pricing-grid, .flow-steps, .instructors-grid, .access-grid"
+    ".reason-duo, .pricing-grid, .flow-steps, .instructors-grid, .access-grid"
   );
   staggerContainers.forEach(function (container) {
     const items = container.querySelectorAll(":scope > .reveal");

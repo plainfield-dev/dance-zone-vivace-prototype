@@ -1422,6 +1422,8 @@
 
 .reservation .section-title {
   color: var(--color-white);
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  text-wrap: balance;
 }
 
 .reservation-lead {

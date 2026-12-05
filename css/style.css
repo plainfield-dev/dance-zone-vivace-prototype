@@ -16,6 +16,12 @@
   max-width: var(--container-narrow);
 }
 
+.section,
+.hero,
+.reservation {
+  scroll-margin-top: var(--header-height);
+}
+
 .section {
   position: relative;
   padding-block: var(--space-section);
@@ -1595,6 +1601,320 @@
   color: var(--color-silver-dark);
   text-align: center;
   letter-spacing: 0.06em;
+}
+
+/* Schedule Section (#schedule)
+   -------------------------------------------------------------------------- */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.schedule-day-card {
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--color-silver-light);
+  border-top: 3px solid transparent;
+  border-image: var(--silver-metallic) 1 0 0 0;
+  border-radius: var(--radius-arch);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s var(--ease-editorial),
+    box-shadow 0.35s var(--ease-editorial);
+}
+
+.schedule-day-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-soft);
+}
+
+.schedule-day-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--color-silver-light);
+}
+
+.schedule-day-card__jp {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+.schedule-day-card__en {
+  font-family: var(--font-en);
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.16em;
+  color: var(--color-silver-dark);
+}
+
+.schedule-class-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.schedule-class {
+  padding-bottom: 1.15rem;
+  border-bottom: 1px dashed var(--color-silver-light);
+}
+
+.schedule-class:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.schedule-class__time {
+  display: inline-block;
+  font-family: var(--font-en);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-black);
+  margin-bottom: 0.25rem;
+}
+
+.schedule-class__name {
+  font-family: var(--font-serif);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: 0.35rem;
+}
+
+.schedule-class__meta {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
+.schedule-private-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  background-color: var(--color-mortex-pale);
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(235, 237, 238, 0.68) 100%),
+    url("../assets/images/real-wall-light.jpg");
+  background-size: cover;
+  border: 1px solid var(--color-silver);
+  border-left: 3px solid var(--color-black);
+  border-radius: var(--radius-arch);
+}
+
+.schedule-private-box__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: 0.4rem;
+}
+
+.schedule-private-box__text {
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  line-height: 1.85;
+}
+
+/* Events Section (#events)
+   -------------------------------------------------------------------------- */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(255, 255, 255, 0.97);
+  border: 1px solid var(--color-silver-light);
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s var(--ease-editorial),
+    box-shadow 0.35s var(--ease-editorial);
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.event-card--featured {
+  border-color: var(--color-black);
+}
+
+.event-card__media {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  background-color: var(--color-mortex-pale);
+}
+
+.event-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-editorial);
+}
+
+.event-card:hover .event-card__media img {
+  transform: scale(1.04);
+}
+
+.event-card__status {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  z-index: 3;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius-arch);
+}
+
+.event-card__status--open {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.event-card__status--closed {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--color-muted);
+  border: 1px solid var(--color-silver);
+}
+
+.event-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.event-card__title {
+  font-family: var(--font-en);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-black);
+  line-height: 1.35;
+}
+
+.event-card__sub {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.event-card__details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.85rem;
+  font-size: var(--text-xs);
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--color-silver-light);
+  border-bottom: 1px solid var(--color-silver-light);
+  margin-bottom: 1rem;
+}
+
+.event-card__details dt {
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.event-card__details dd {
+  color: var(--color-black);
+}
+
+.event-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.event-card__cta {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  font-size: var(--text-sm);
+}
+
+/* Routine Section (#routine)
+   -------------------------------------------------------------------------- */
+.routine-period {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-black);
+  padding: 0.35rem 1rem;
+  background-color: var(--color-mortex-pale);
+  border: 1px solid var(--color-silver);
+  border-radius: var(--radius-arch);
+  margin-bottom: 1.75rem;
+}
+
+.routine-list {
+  border-top: 1px solid var(--color-black);
+}
+
+.routine-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.routine-table tr {
+  border-bottom: 1px dashed var(--color-silver-light);
+}
+
+.routine-table tr:last-child {
+  border-bottom: 0;
+}
+
+.routine-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-black);
+  padding: 0.6rem 0.75rem 0.6rem 0;
+}
+
+.routine-table td {
+  text-align: right;
+  font-family: var(--font-en);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  padding: 0.6rem 0;
+  white-space: nowrap;
+}
+
+.routine-class-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  background-color: var(--color-mortex-pale);
+  border: 1px solid var(--color-silver-light);
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-arch);
+  margin-right: 0.65rem;
+  flex-shrink: 0;
 }
 
 /* Mobile Fixed Bottom Booking Bar

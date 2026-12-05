@@ -124,7 +124,7 @@
 
   // 4. Staggered Curtain-Mask & Glide Scroll-Reveal (IntersectionObserver)
   const staggerContainers = document.querySelectorAll(
-    ".reason-duo, .pricing-grid, .flow-steps, .instructors-grid, .access-grid"
+    ".reason-duo, .pricing-grid, .schedule-grid, .flow-steps, .instructors-grid, .events-grid, .access-grid"
   );
   staggerContainers.forEach(function (container) {
     const items = container.querySelectorAll(":scope > .reveal");
@@ -134,17 +134,19 @@
   });
 
   const revealElements = document.querySelectorAll(".reveal");
+  let revealObserver = null;
+
   if (
     !prefersReducedMotion &&
     "IntersectionObserver" in window &&
     revealElements.length > 0
   ) {
-    const observer = new IntersectionObserver(
+    revealObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
           }
         });
       },
@@ -155,13 +157,53 @@
     );
 
     revealElements.forEach(function (el) {
-      observer.observe(el);
+      revealObserver.observe(el);
     });
   } else {
     revealElements.forEach(function (el) {
       el.classList.add("is-visible");
     });
   }
+
+  // Immediately reveal target section when landing directly via hash link (e.g. LINE Rich Menu)
+  function revealHashTarget(hashStr) {
+    if (!hashStr || hashStr === "#") return;
+    let targetEl = null;
+    try {
+      targetEl = document.querySelector(hashStr);
+    } catch (e) {
+      return;
+    }
+    if (!targetEl) return;
+
+    const revealsInside = targetEl.querySelectorAll(".reveal");
+    revealsInside.forEach(function (el) {
+      el.style.setProperty("--reveal-delay", "0ms");
+      el.classList.add("is-visible");
+      if (revealObserver) revealObserver.unobserve(el);
+    });
+    if (targetEl.classList.contains("reveal")) {
+      targetEl.classList.add("is-visible");
+      if (revealObserver) revealObserver.unobserve(targetEl);
+    }
+  }
+
+  if (window.location.hash) {
+    revealHashTarget(window.location.hash);
+    window.setTimeout(function () {
+      const targetEl = document.querySelector(window.location.hash);
+      if (targetEl) {
+        const headerHeight = header ? header.offsetHeight : 0;
+        const top =
+          targetEl.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+      }
+    }, 60);
+  }
+
+  window.addEventListener("hashchange", function () {
+    revealHashTarget(window.location.hash);
+  });
 
   // 5. Accessible FAQ Accordion
   const faqTriggers = document.querySelectorAll(".faq-trigger");

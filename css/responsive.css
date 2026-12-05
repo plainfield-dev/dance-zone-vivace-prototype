@@ -90,9 +90,15 @@
     grid-template-columns: 1fr;
   }
 
-  .flow-steps {
+  .flow-steps,
+  .schedule-grid,
+  .events-grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2rem;
+  }
+
+  .schedule-private-box .btn {
+    width: 100%;
   }
 
   .instructors-grid {

@@ -189,6 +189,7 @@
 .cinema-story {
   position: relative;
   height: 360vh;
+  overflow-x: clip;
   background-color: var(--color-mortex-deep);
   background-image:
     linear-gradient(155deg, rgba(22, 24, 27, 0.78) 0%, rgba(34, 37, 41, 0.8) 100%),

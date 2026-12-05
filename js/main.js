@@ -1,27 +1,50 @@
 /**
- * Dance zone VIVACE — Quiet Interactive Enhancements
- * Handles: header shadow, mobile menu drawer, smooth scroll,
- * scroll-triggered gentle reveal, and accessible FAQ accordions.
+ * Dance zone VIVACE — Refined Interactive Motion & UX
+ * Handles: scroll progress hairline, header shadow, mobile menu drawer,
+ * smooth scroll, staggered scroll-triggered reveals, and FAQ accordions.
  */
 
 (function () {
   "use strict";
 
   const header = document.querySelector(".site-header");
+  const progressBar = document.getElementById("scroll-progress-bar");
   const menuToggle = document.getElementById("menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  // 1. Header subtle shadow on scroll
-  function updateHeaderState() {
-    if (!header) return;
-    if (window.scrollY > 12) {
-      header.classList.add("is-scrolled");
-    } else {
-      header.classList.remove("is-scrolled");
+  // 1. Header shadow + top scroll progress hairline (rAF throttled)
+  let scrollTicking = false;
+
+  function handleScrollFrame() {
+    scrollTicking = false;
+    const scrollY = window.scrollY;
+
+    if (header) {
+      header.classList.toggle("is-scrolled", scrollY > 12);
+    }
+
+    if (progressBar && !prefersReducedMotion) {
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 0;
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
     }
   }
-  window.addEventListener("scroll", updateHeaderState, { passive: true });
-  updateHeaderState();
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(handleScrollFrame);
+      }
+    },
+    { passive: true }
+  );
+  handleScrollFrame();
 
   // 2. Mobile navigation drawer
   function setDrawerState(isOpen) {
@@ -70,14 +93,28 @@
         targetEl.getBoundingClientRect().top + window.scrollY - headerHeight;
       window.scrollTo({
         top: Math.max(0, top),
-        behavior: "smooth",
+        behavior: prefersReducedMotion ? "auto" : "smooth",
       });
     });
   });
 
-  // 4. Quiet scroll-reveal animation
+  // 4. Staggered Scroll-Reveal (IntersectionObserver, once-only)
+  const staggerContainers = document.querySelectorAll(
+    ".reasons-grid, .pricing-grid, .flow-steps, .instructors-grid, .access-grid"
+  );
+  staggerContainers.forEach(function (container) {
+    const items = container.querySelectorAll(":scope > .reveal");
+    items.forEach(function (item, index) {
+      item.style.setProperty("--reveal-delay", index * 110 + "ms");
+    });
+  });
+
   const revealElements = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealElements.length > 0) {
+  if (
+    !prefersReducedMotion &&
+    "IntersectionObserver" in window &&
+    revealElements.length > 0
+  ) {
     const observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -88,8 +125,8 @@
         });
       },
       {
-        rootMargin: "0px 0px -8% 0px",
-        threshold: 0.08,
+        rootMargin: "0px 0px -6% 0px",
+        threshold: 0.1,
       }
     );
 

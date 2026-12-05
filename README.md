@@ -13,7 +13,8 @@ Studio AKASHI 見本サイト第1号として制作した、明石市・JR大久
 ├── css/
 │   ├── reset.css       # モダンリセット＆アクセシビリティ基本設定
 │   ├── tokens.css      # 白・黒・グレー・シルバーのモノクロ設計トークン・大きめ文字設計
-│   ├── style.css       # レイアウト・コンポーネント・静かなアニメーション
+│   ├── style.css       # レイアウト・コンポーネント
+│   ├── animations.css  # Ken Burns・時間差フェードイン・見出し下線展開・ホバー/タップ演出・reduced-motion対応
 │   └── responsive.css  # タブレット・スマホ（375px iPhone最適化・下部固定予約バー）
 ├── js/
 │   └── main.js         # スムーススクロール・モバイルドロワー・スクロール表示・FAQアコーディオン

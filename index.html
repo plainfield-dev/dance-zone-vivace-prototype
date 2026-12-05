@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="css/reset.css" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 
   <!-- LocalBusiness Structured Data (JSON-LD) -->
@@ -74,6 +75,11 @@
   </script>
 </head>
 <body id="top">
+  <!-- Subtle Monochrome Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scroll-progress-bar"></span>
+  </div>
+
   <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
@@ -166,14 +172,14 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
-            <p class="hero-eyebrow">AKASHI OKUBO — BALLROOM DANCE STUDIO</p>
-            <h1 class="hero-title">心踊る、<br />まいにちを。</h1>
-            <p class="hero-subtitle">
+            <p class="hero-eyebrow hero-stagger">AKASHI OKUBO — BALLROOM DANCE STUDIO</p>
+            <h1 class="hero-title hero-stagger">心踊る、<br />まいにちを。</h1>
+            <p class="hero-subtitle hero-stagger">
               美しい姿勢、しなやかな身体、音楽に包まれるひととき。<br />
               明石市・JR大久保駅徒歩2分の「Dance zone VIVACE」は、ダンスが初めての方も安心して通える大人の社交ダンススタジオです。
             </p>
 
-            <div class="hero-credentials">
+            <div class="hero-credentials hero-stagger">
               <p class="hero-credentials__label">代表・三上 哲史の実績</p>
               <p class="hero-credentials__text">
                 関西チャンピオン6年連続<br />
@@ -181,7 +187,7 @@
               </p>
             </div>
 
-            <div class="hero-actions">
+            <div class="hero-actions hero-stagger">
               <a
                 href="https://line.me/R/ti/p/@dancezonevivace"
                 target="_blank"
@@ -204,7 +210,7 @@
             </div>
           </div>
 
-          <div class="hero-visual">
+          <div class="hero-visual hero-stagger">
             <div class="hero-photo-frame">
               <img
                 src="assets/images/couple-ballroom.jpg"
@@ -213,10 +219,10 @@
                 height="1400"
                 fetchpriority="high"
               />
-            </div>
-            <div class="hero-caption-card">
-              <p class="hero-caption-card__location">JR大久保駅 徒歩2分（水田ビル3F）</p>
-              <p class="hero-caption-card__hours">営業時間 10:00〜21:00（木・日定休）</p>
+              <div class="hero-caption-card">
+                <p class="hero-caption-card__location">JR大久保駅 徒歩2分（水田ビル3F）</p>
+                <p class="hero-caption-card__hours">営業時間 10:00〜21:00（木・日定休）</p>
+              </div>
             </div>
           </div>
         </div>
@@ -945,14 +951,16 @@
             </div>
 
             <div class="entrance-card">
-              <img
-                src="assets/images/access-entrance.jpg"
-                alt="水田ビル1階の入り口とDance zone VIVACEの立て看板"
-                class="entrance-card__img"
-                width="675"
-                height="900"
-                loading="lazy"
-              />
+              <div class="entrance-card__media">
+                <img
+                  src="assets/images/access-entrance.jpg"
+                  alt="水田ビル1階の入り口とDance zone VIVACEの立て看板"
+                  class="entrance-card__img"
+                  width="675"
+                  height="900"
+                  loading="lazy"
+                />
+              </div>
               <div>
                 <p class="entrance-card__title">水田ビル 3F 入り口の目印</p>
                 <p class="entrance-card__text">

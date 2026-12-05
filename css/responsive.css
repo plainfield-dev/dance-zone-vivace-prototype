@@ -129,9 +129,10 @@
   }
 
   .hero-caption-card {
-    position: static;
-    margin-top: 0.75rem;
-    box-shadow: none;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0.875rem;
+    padding: 0.6rem 0.85rem;
   }
 
   .reasons-grid,

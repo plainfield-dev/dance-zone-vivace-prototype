@@ -1,0 +1,370 @@
+/* ==========================================================================
+   Animations & Tactile Interactions — Dance zone VIVACE
+   Refined, modern, GPU-composited motion (no heavy libraries)
+   ========================================================================== */
+
+/* 5. Page Load Soft Fade-In
+   -------------------------------------------------------------------------- */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body {
+  animation: pageFadeIn 0.55s var(--ease-calm) both;
+}
+
+/* Subtle 2px Monochrome Scroll Progress Hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: transparent;
+  z-index: 120;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-silver-dark) 0%, var(--color-black) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* 1. First View: Ken Burns Slow Zoom + Staggered Entrance
+   -------------------------------------------------------------------------- */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(0, -1.5%, 0);
+  }
+}
+
+.hero-photo-frame img {
+  animation: kenBurns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Soft readability gradient scrim over hero photo */
+.hero-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.03) 0%,
+    rgba(17, 17, 17, 0.08) 52%,
+    rgba(17, 17, 17, 0.58) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: heroFadeUp 0.75s var(--ease-calm) forwards;
+  animation-delay: var(--hero-delay, 0s);
+}
+
+.hero-eyebrow {
+  --hero-delay: 0.08s;
+}
+
+.hero-title {
+  --hero-delay: 0.2s;
+}
+
+.hero-subtitle {
+  --hero-delay: 0.34s;
+}
+
+.hero-credentials {
+  --hero-delay: 0.46s;
+}
+
+.hero-actions {
+  --hero-delay: 0.58s;
+}
+
+.hero-visual.hero-stagger {
+  --hero-delay: 0.16s;
+}
+
+/* 2. Scroll-Linked Reveal (Fade + 22px Up + Staggered Cascade)
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.65s var(--ease-calm) var(--reveal-delay, 0ms),
+    transform 0.65s var(--ease-calm) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle photo settle-in when card enters viewport */
+.reveal .reason-card__media img,
+.reveal .step-card__media img,
+.reveal .instructor-card__photo img {
+  transform: scale(1.06);
+  transition: transform 0.85s var(--ease-calm) var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible .reason-card__media img,
+.reveal.is-visible .step-card__media img,
+.reveal.is-visible .instructor-card__photo img {
+  transform: scale(1);
+}
+
+/* 3. Modern Section Heading Choreography (Expanding Underline + Wide Eyebrow)
+   -------------------------------------------------------------------------- */
+.section-header .section-en {
+  opacity: 0;
+  letter-spacing: 0.14em;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 0.65s var(--ease-calm),
+    letter-spacing 0.85s var(--ease-calm),
+    transform 0.65s var(--ease-calm);
+}
+
+.section-header.is-visible .section-en {
+  opacity: 1;
+  letter-spacing: 0.28em;
+  transform: translate3d(0, 0, 0);
+}
+
+.section-header .section-title::after {
+  width: 56px;
+  background-color: var(--color-black);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.8s var(--ease-calm) 0.18s;
+}
+
+.section-header.is-visible .section-title::after {
+  transform: scaleX(1);
+}
+
+.reservation .section-header .section-title::after,
+.reservation .section-title::after {
+  width: 56px;
+  background-color: var(--color-silver);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.8s var(--ease-calm) 0.18s;
+}
+
+.reservation-box.is-visible .section-title::after {
+  transform: scaleX(1);
+}
+
+/* 4. Tactile Hover & Tap Micro-Interactions
+   -------------------------------------------------------------------------- */
+/* Photo gentle zoom on hover */
+.reason-card:hover .reason-card__media img,
+.step-card:hover .step-card__media img,
+.instructor-card:hover .instructor-card__photo img {
+  transform: scale(1.055);
+  transition-delay: 0ms;
+  transition-duration: 0.6s;
+}
+
+.entrance-card__media {
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.entrance-card__img {
+  transition: transform 0.6s var(--ease-calm);
+}
+
+.entrance-card:hover .entrance-card__img {
+  transform: scale(1.05);
+}
+
+/* Pricing & Trial cards: richer elevation + floating hover */
+.price-card {
+  position: relative;
+  box-shadow:
+    0 8px 26px rgba(17, 17, 17, 0.06),
+    0 1px 3px rgba(17, 17, 17, 0.04);
+  transition:
+    transform 0.35s var(--ease-calm),
+    box-shadow 0.35s var(--ease-calm),
+    border-color 0.35s var(--ease-calm);
+}
+
+.price-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-silver-dark);
+  box-shadow:
+    0 18px 40px rgba(17, 17, 17, 0.11),
+    0 4px 12px rgba(17, 17, 17, 0.05);
+}
+
+.trial-highlight {
+  box-shadow:
+    0 12px 34px rgba(17, 17, 17, 0.09),
+    0 2px 6px rgba(17, 17, 17, 0.04);
+  transition:
+    transform 0.35s var(--ease-calm),
+    box-shadow 0.35s var(--ease-calm);
+}
+
+.trial-highlight:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 44px rgba(17, 17, 17, 0.14),
+    0 4px 12px rgba(17, 17, 17, 0.06);
+}
+
+.step-card,
+.instructor-card {
+  transition:
+    transform 0.35s var(--ease-calm),
+    box-shadow 0.35s var(--ease-calm),
+    border-color 0.35s var(--ease-calm);
+}
+
+.step-card:hover,
+.instructor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(17, 17, 17, 0.09);
+  border-color: var(--color-silver);
+}
+
+/* Buttons: subtle sheen sweep + elevation + tactile tap press */
+.btn {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+  transition: left 0.6s var(--ease-calm);
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  left: 130%;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.1s;
+}
+
+.btn--primary:hover {
+  background-color: #26282b;
+  border-color: #26282b;
+  box-shadow: 0 14px 30px rgba(17, 17, 17, 0.24);
+}
+
+.btn--light:hover {
+  background-color: #f2f3f5;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.mobile-fixed-cta__line,
+.mobile-fixed-cta__tel {
+  transition:
+    transform 0.18s var(--ease-calm),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-fixed-cta__line:active,
+.mobile-fixed-cta__tel:active {
+  transform: scale(0.97);
+}
+
+.mobile-fixed-cta__line:active {
+  background-color: #2a2b2e;
+}
+
+/* 6. Accessibility: Respect Reduced Motion Preferences
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .hero-photo-frame img,
+  .hero-stagger {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal,
+  .reveal .reason-card__media img,
+  .reveal .step-card__media img,
+  .reveal .instructor-card__photo img,
+  .section-header .section-en,
+  .section-header .section-title::after,
+  .reservation .section-title::after {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .section-header .section-en {
+    letter-spacing: 0.24em !important;
+  }
+
+  .btn::before,
+  .scroll-progress {
+    display: none;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .price-card:hover,
+  .trial-highlight:hover,
+  .reason-card:hover,
+  .step-card:hover,
+  .instructor-card:hover {
+    transform: none !important;
+  }
+}

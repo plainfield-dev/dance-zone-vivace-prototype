@@ -93,7 +93,7 @@
   // 4. Tactile Press Ripple on Interactive Controls (Mobile & Desktop)
   if (!prefersReduced) {
     document
-      .querySelectorAll(".btn, .mobile-fixed-cta__line, .faq-trigger, .light-pill")
+      .querySelectorAll(".btn, .mobile-fixed-cta__line, .faq-trigger")
       .forEach(function (el) {
         el.addEventListener("pointerdown", function (e) {
           const rect = el.getBoundingClientRect();

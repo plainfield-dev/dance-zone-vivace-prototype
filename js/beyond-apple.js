@@ -1,6 +1,6 @@
 /**
  * Dance zone VIVACE — Illuminated Manifesto, Tabular Metric Count-Up,
- * Studio Ambient Light Switcher (zero filter on photos), and Cinema Metronome Pendulum
+ * and Cinema Metronome Pendulum
  */
 (function () {
   "use strict";
@@ -115,37 +115,7 @@
     }
   }
 
-  // 3. Studio Light Mode Switcher (Ambient bar tone only — ZERO filter on photos)
-  const switcher = document.getElementById("studio-light-switcher");
-  const lightBar = document.getElementById("studio-light-bar");
-  const moodCaption = document.getElementById("studio-mood-caption");
-
-  const MOODS = {
-    morning: "10:00 — 柔らかな朝の自然光が白と木目のフロアを満たす時間。",
-    silver: "14:00 — 澄んだ白銀の明かりと鏡の奥行きが最も冴える時間。",
-    evening: "19:00 — モールテックスの陰影と静かな照明に包まれる大人の時間。",
-  };
-
-  if (switcher && lightBar) {
-    const buttons = Array.from(switcher.querySelectorAll("[data-mood]"));
-    buttons.forEach(function (btn, idx) {
-      btn.addEventListener("click", function () {
-        const key = btn.dataset.mood || "silver";
-        buttons.forEach(function (b) {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
-        lightBar.dataset.activeMood = key;
-        if (moodCaption && MOODS[key]) {
-          moodCaption.textContent = MOODS[key];
-        }
-        if (window.vivaceSound) window.vivaceSound.chime(idx + 1);
-      });
-    });
-  }
-
-  // 4. Live Cinema Metronome Pendulum Sync
+  // 3. Live Cinema Metronome Pendulum Sync
   const pendulum = document.querySelector(".cinema-hud__pendulum");
   if (pendulum && !prefersReduced) {
     window.addEventListener(

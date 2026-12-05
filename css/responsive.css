@@ -161,6 +161,23 @@
     object-position: center 15%;
   }
 
+  .hero-botanical-inset {
+    left: auto;
+    right: 0.75rem;
+    top: 0.75rem;
+    width: 108px;
+    padding: 4px;
+  }
+
+  .hero-botanical-inset__cap {
+    font-size: 0.625rem;
+    padding-top: 3px;
+  }
+
+  .hero-scroll-cue {
+    margin-top: 1.75rem;
+  }
+
   .hero-caption-card {
     left: 0.875rem;
     right: 0.875rem;

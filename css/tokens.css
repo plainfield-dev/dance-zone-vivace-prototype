@@ -1,19 +1,43 @@
 /* ==========================================================================
    Design Tokens — Dance zone VIVACE
-   Award-caliber monochrome + silver editorial palette, bold typographic scale
+   Mortex (Mineral Cement Gray) × Brushed Silver × Pure White × Botanicals
    ========================================================================== */
 
 :root {
-  /* Color Palette: Gallery White, Warm Alabaster, Platinum Silver, Obsidian */
+  /* Color Palette: Pure White, Mortex Mineral Gray, Brushed Silver, Charcoal */
   --color-white: #ffffff;
-  --color-surface: #f7f7f5;
-  --color-surface-alt: #eeeeec;
-  --color-silver-light: #e4e5e7;
-  --color-silver: #c2c4c9;
-  --color-silver-dark: #868a91;
-  --color-muted: #505359;
-  --color-ink: #1c1d20;
-  --color-black: #111214;
+  --color-mortex-pale: #ededeb;
+  --color-mortex-light: #e2e3e1;
+  --color-mortex-mid: #b9bcbf;
+  --color-mortex-dark: #26292c;
+  --color-mortex-deep: #191b1d;
+
+  /* Brushed Silver (ZERO gold) */
+  --color-silver-light: #dfe2e6;
+  --color-silver: #b4b9c2;
+  --color-silver-dark: #757b84;
+  --silver-metallic: linear-gradient(
+    90deg,
+    #9ca2ac 0%,
+    #e8ebef 42%,
+    #ffffff 52%,
+    #adb3bd 76%,
+    #7e848e 100%
+  );
+  --silver-metallic-v: linear-gradient(
+    180deg,
+    #d8dce2 0%,
+    #8c929c 55%,
+    #eceff2 100%
+  );
+
+  /* Subtle Botanical Leaf Accent (ultra-restrained muted eucalyptus) */
+  --color-botanical: #5b6b61;
+
+  /* High-Contrast Ink for 50s-70s Readability */
+  --color-muted: #4b4f56;
+  --color-ink: #1c1e21;
+  --color-black: #121416;
 
   /* Minimal functional accent (LINE brand recognition only) */
   --color-line: #06c755;
@@ -27,7 +51,7 @@
   /* Generous legible body + bold editorial display contrast */
   --text-xs: 0.875rem;      /* 14px — minimum readable note size */
   --text-sm: 0.9375rem;     /* 15px */
-  --text-base: 1.0625rem;   /* 17px — comfortable body copy for 50s-70s */
+  --text-base: 1.0625rem;   /* 17px — comfortable body copy */
   --text-md: 1.1875rem;     /* 19px */
   --text-lg: 1.4375rem;     /* 23px */
   --text-xl: 1.875rem;      /* 30px */
@@ -38,25 +62,23 @@
   --leading-normal: 1.65;
   --leading-relaxed: 1.92;
 
-  /* Layout & Rhythmic Whitespace */
+  /* Layout & Whitespace */
   --container-max: 1160px;
   --container-narrow: 880px;
   --header-height: 76px;
   --space-section: clamp(5rem, 9vw, 8.5rem);
-  --space-section-compact: clamp(4rem, 7vw, 6.5rem);
 
   /* Architectural Radii & Layered Shadows */
   --radius-arch: 2px;
   --radius-sm: 3px;
   --radius-md: 4px;
-  --radius-pill: 9999px;
 
-  --shadow-soft: 0 18px 46px rgba(17, 18, 20, 0.08), 0 2px 8px rgba(17, 18, 20, 0.03);
-  --shadow-card: 0 8px 26px rgba(17, 18, 20, 0.055), 0 1px 3px rgba(17, 18, 20, 0.03);
-  --shadow-sticky: 0 -6px 24px rgba(17, 18, 20, 0.09);
+  --shadow-soft: 0 20px 50px rgba(18, 20, 22, 0.11), 0 2px 8px rgba(18, 20, 22, 0.04);
+  --shadow-card: 0 10px 30px rgba(18, 20, 22, 0.07), 0 1px 3px rgba(18, 20, 22, 0.04);
+  --shadow-sticky: 0 -6px 24px rgba(18, 20, 22, 0.11);
 
   /* Motion */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 0.28s;
-  --duration-calm: 0.7s;
 }

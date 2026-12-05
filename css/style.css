@@ -23,9 +23,14 @@
 }
 
 .section--surface {
-  background-color: var(--color-surface);
-  border-top: 1px solid var(--color-silver-light);
-  border-bottom: 1px solid var(--color-silver-light);
+  background-color: var(--color-mortex-pale);
+  background-image:
+    linear-gradient(180deg, rgba(242, 243, 242, 0.72) 0%, rgba(229, 231, 232, 0.7) 100%),
+    url("../assets/images/mortex-light.jpg");
+  background-size: cover;
+  background-position: center;
+  border-top: 1px solid var(--color-silver);
+  border-bottom: 1px solid var(--color-silver);
 }
 
 .section--compact {
@@ -377,15 +382,30 @@
   gap: 1rem;
 }
 
-/* 1. Hero — Asymmetric Editorial Overlap
+/* 1. Hero — Mortex Wall × Brushed Silver × Botanicals
    -------------------------------------------------------------------------- */
 .hero {
   position: relative;
-  padding-top: calc(var(--header-height) + clamp(2.25rem, 4.5vw, 4rem));
-  padding-bottom: clamp(4rem, 7vw, 6.5rem);
-  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-surface) 100%);
-  border-bottom: 1px solid var(--color-silver-light);
+  padding-top: calc(var(--header-height) + clamp(2.25rem, 4.5vw, 3.75rem));
+  padding-bottom: clamp(3rem, 5.5vw, 4.75rem);
+  background-color: var(--color-mortex-pale);
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(235, 237, 238, 0.62) 55%,
+      rgba(218, 221, 225, 0.68) 100%
+    ),
+    url("../assets/images/mortex-light.jpg");
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--color-silver);
   overflow: hidden;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 3;
 }
 
 .hero-grid {
@@ -406,38 +426,38 @@
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0.28em;
-  color: var(--color-silver-dark);
+  color: var(--color-botanical);
   text-transform: uppercase;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
 }
 
 .hero-title {
   font-family: var(--font-serif);
   font-size: var(--text-hero);
   font-weight: 400;
-  line-height: 1.26;
+  line-height: 1.24;
   letter-spacing: 0.14em;
   color: var(--color-black);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.15rem;
 }
 
 .hero-subtitle {
   font-size: var(--text-md);
   color: var(--color-ink);
   line-height: 1.9;
-  margin-bottom: 2rem;
+  margin-bottom: 1.85rem;
   max-width: 540px;
 }
 
 .hero-credentials {
   position: relative;
   padding: 1.25rem 1.5rem;
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--color-silver-light);
-  border-left: 3px solid var(--color-black);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-silver);
+  border-left: 3px solid var(--color-silver-dark);
   border-radius: var(--radius-arch);
-  margin-bottom: 2.25rem;
+  margin-bottom: 2.15rem;
   margin-right: -3.5rem;
   box-shadow: var(--shadow-card);
 }
@@ -502,8 +522,9 @@
   position: relative;
   border-radius: var(--radius-arch);
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.75);
   box-shadow: var(--shadow-soft);
-  background-color: var(--color-surface-alt);
+  background-color: var(--color-mortex-light);
   aspect-ratio: 4 / 5;
 }
 
@@ -514,6 +535,36 @@
   object-position: center 18%;
 }
 
+.hero-botanical-inset {
+  position: absolute;
+  left: -3.25rem;
+  top: 2rem;
+  z-index: 4;
+  width: 168px;
+  padding: 6px;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--color-silver);
+  border-radius: var(--radius-arch);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-botanical-inset img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-botanical-inset__cap {
+  font-family: var(--font-en);
+  font-size: 0.6875rem;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  color: var(--color-silver-dark);
+  text-align: center;
+  padding-top: 5px;
+}
+
 .hero-caption-card {
   position: absolute;
   left: 1.5rem;
@@ -522,7 +573,7 @@
   z-index: 2;
   color: var(--color-white);
   padding: 0.75rem 1.1rem;
-  border-left: 2px solid rgba(255, 255, 255, 0.8);
+  border-left: 2px solid var(--color-silver);
 }
 
 .hero-caption-card__location {
@@ -755,7 +806,12 @@
   justify-content: center;
   text-align: center;
   padding: clamp(2rem, 4vw, 2.75rem);
-  background-color: #16171a;
+  background-color: var(--color-mortex-dark);
+  background-image:
+    linear-gradient(145deg, rgba(25, 27, 30, 0.65) 0%, rgba(36, 39, 43, 0.72) 100%),
+    url("../assets/images/mortex-dark.jpg");
+  background-size: cover;
+  background-position: center;
   color: var(--color-white);
 }
 
@@ -788,9 +844,10 @@
   flex-direction: column;
   justify-content: space-between;
   padding: clamp(1.75rem, 3.2vw, 2.5rem);
-  background-color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.96);
   border: 1px solid var(--color-silver-light);
-  border-top: 2px solid var(--color-black);
+  border-top: 3px solid transparent;
+  border-image: var(--silver-metallic) 1 0 0 0;
   border-radius: var(--radius-arch);
 }
 
@@ -1395,10 +1452,15 @@
   line-height: 1.75;
 }
 
-/* 8. Reservation (予約案内) — Obsidian Double-Hairline Gallery Frame
+/* 8. Reservation (予約案内) — Dark Mortex × Brushed Silver Double Frame
    -------------------------------------------------------------------------- */
 .reservation {
-  background-color: #141517;
+  background-color: var(--color-mortex-deep);
+  background-image:
+    linear-gradient(150deg, rgba(22, 24, 27, 0.72) 0%, rgba(34, 37, 41, 0.76) 100%),
+    url("../assets/images/mortex-dark.jpg");
+  background-size: cover;
+  background-position: center;
   color: var(--color-white);
   padding-block: clamp(5rem, 9vw, 7.5rem);
 }
@@ -1408,11 +1470,12 @@
   max-width: 820px;
   margin-inline: auto;
   padding: clamp(2.75rem, 6vw, 4.5rem);
-  border: 1px solid rgba(196, 198, 202, 0.3);
-  outline: 1px solid rgba(196, 198, 202, 0.14);
+  border: 1px solid rgba(223, 226, 230, 0.42);
+  outline: 1px solid rgba(180, 185, 194, 0.22);
   outline-offset: -12px;
   border-radius: var(--radius-arch);
-  background-color: rgba(255, 255, 255, 0.025);
+  background-color: rgba(25, 27, 30, 0.42);
+  backdrop-filter: blur(4px);
   text-align: center;
 }
 

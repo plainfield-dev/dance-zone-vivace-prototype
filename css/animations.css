@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Animations & Tactile Interactions — Dance zone VIVACE
-   Refined, modern, GPU-composited motion (no heavy libraries)
+   Animations & Living Botanical Motion — Dance zone VIVACE
+   Unmistakably visible on iPhone & Desktop, refined and GPU-composited
    ========================================================================== */
 
-/* 5. Page Load Soft Fade-In
+/* 1. Page Load Soft Fade-In
    -------------------------------------------------------------------------- */
 @keyframes pageFadeIn {
   from {
@@ -15,17 +15,17 @@
 }
 
 body {
-  animation: pageFadeIn 0.55s var(--ease-calm) both;
+  animation: pageFadeIn 0.6s var(--ease-calm) both;
 }
 
-/* Subtle 2px Monochrome Scroll Progress Hairline */
+/* Top Brushed-Silver Scroll Progress Bar */
 .scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 2px;
-  background-color: transparent;
+  height: 3px;
+  background-color: rgba(180, 185, 194, 0.25);
   z-index: 120;
   pointer-events: none;
 }
@@ -34,47 +34,97 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--color-silver-dark) 0%, var(--color-black) 100%);
+  background: var(--silver-metallic);
+  box-shadow: 0 0 8px rgba(180, 185, 194, 0.6);
   transform: scaleX(0);
   transform-origin: left center;
   will-change: transform;
 }
 
-/* 1. First View: Ken Burns Slow Zoom + Staggered Entrance
+/* 2. Hero: Clearly Visible Ken Burns + Floating Botanical Petals + Masked Title
    -------------------------------------------------------------------------- */
-@keyframes kenBurns {
+@keyframes kenBurnsVisible {
   0% {
     transform: scale(1) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.09) translate3d(0, -1.5%, 0);
+    transform: scale(1.13) translate3d(-2%, -2%, 0);
   }
 }
 
 .hero-photo-frame img {
-  animation: kenBurns 20s ease-in-out infinite alternate;
+  animation: kenBurnsVisible 12s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-/* Soft readability gradient scrim over hero photo */
+/* Soft readability gradient over hero photo */
 .hero-photo-frame::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(17, 17, 17, 0.03) 0%,
-    rgba(17, 17, 17, 0.08) 52%,
-    rgba(17, 17, 17, 0.58) 100%
+    rgba(25, 27, 29, 0.04) 0%,
+    rgba(25, 27, 29, 0.1) 52%,
+    rgba(25, 27, 29, 0.62) 100%
   );
   pointer-events: none;
   z-index: 1;
 }
 
-@keyframes heroFadeUp {
+/* Hero Masked Headline Line Reveal */
+.title-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+@keyframes maskSlideUp {
   0% {
     opacity: 0;
-    transform: translate3d(0, 22px, 0);
+    transform: translate3d(0, 112%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.title-line-inner {
+  display: block;
+  opacity: 0;
+  animation: maskSlideUp 0.95s var(--ease-editorial) forwards;
+  animation-delay: var(--line-delay, 0.22s);
+}
+
+/* Brushed Silver Rule Draw in Hero */
+@keyframes ruleDraw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.hero-silver-rule {
+  display: block;
+  width: 72px;
+  height: 2px;
+  background: var(--silver-metallic);
+  margin-bottom: 1.5rem;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: ruleDraw 0.9s var(--ease-editorial) 0.52s forwards;
+}
+
+/* Staggered Hero Content Glide Up */
+@keyframes heroGlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
   }
   100% {
     opacity: 1;
@@ -84,43 +134,160 @@ body {
 
 .hero-stagger {
   opacity: 0;
-  animation: heroFadeUp 0.75s var(--ease-calm) forwards;
-  animation-delay: var(--hero-delay, 0s);
+  animation: heroGlideUp 0.9s var(--ease-editorial) forwards;
+  animation-delay: var(--hero-delay, 0.12s);
 }
 
 .hero-eyebrow {
-  --hero-delay: 0.08s;
-}
-
-.hero-title {
-  --hero-delay: 0.2s;
+  --hero-delay: 0.1s;
 }
 
 .hero-subtitle {
-  --hero-delay: 0.34s;
+  --hero-delay: 0.56s;
 }
 
 .hero-credentials {
-  --hero-delay: 0.46s;
+  --hero-delay: 0.72s;
 }
 
 .hero-actions {
-  --hero-delay: 0.58s;
+  --hero-delay: 0.86s;
 }
 
 .hero-visual.hero-stagger {
-  --hero-delay: 0.16s;
+  --hero-delay: 0.18s;
 }
 
-/* 2. Scroll-Linked Reveal (Fade + 22px Up + Staggered Cascade)
+/* Botanical Inset Floating Glow */
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.hero-botanical-inset {
+  animation: gentleFloat 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Ambient Drifting Botanical Petals & Leaves in Hero */
+.hero-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 34px), 48vh, 0) rotate(130deg);
+    opacity: var(--petal-opacity, 0.55);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 34px) * -0.6), 105vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  left: var(--petal-x, 15%);
+  width: var(--petal-size, 22px);
+  height: var(--petal-size, 22px);
+  color: var(--petal-color, rgba(255, 255, 255, 0.85));
+  filter: drop-shadow(0 2px 6px rgba(18, 20, 22, 0.12));
+  animation: petalDrift var(--petal-dur, 12s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.petal svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* Animated Silver Scroll Indicator */
+@keyframes scrollLineFlow {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top center;
+    opacity: 0;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top center;
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom center;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom center;
+    opacity: 0;
+  }
+}
+
+.hero-scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 2.5rem;
+  color: var(--color-silver-dark);
+}
+
+.hero-scroll-cue__label {
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.hero-scroll-cue__line {
+  display: block;
+  width: 1.5px;
+  height: 44px;
+  background: var(--silver-metallic-v);
+  animation: scrollLineFlow 2.2s var(--ease-editorial) infinite;
+}
+
+/* 3. Unmistakable Scroll-Linked Reveal (48px travel, 0.9s editorial ease)
    -------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 48px, 0);
   transition:
-    opacity 0.65s var(--ease-calm) var(--reveal-delay, 0ms),
-    transform 0.65s var(--ease-calm) var(--reveal-delay, 0ms);
+    opacity 0.9s var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform 0.9s var(--ease-editorial) var(--reveal-delay, 0ms);
   will-change: opacity, transform;
+}
+
+.reveal.reveal--left {
+  transform: translate3d(-36px, 24px, 0);
+}
+
+.reveal.reveal--right {
+  transform: translate3d(36px, 24px, 0);
 }
 
 .reveal.is-visible {
@@ -128,12 +295,12 @@ body {
   transform: translate3d(0, 0, 0);
 }
 
-/* Subtle photo settle-in when card enters viewport */
+/* Visible Photo Zoom-Settle on Reveal */
 .reveal .reason-card__media img,
 .reveal .step-card__media img,
 .reveal .instructor-card__photo img {
-  transform: scale(1.06);
-  transition: transform 0.85s var(--ease-calm) var(--reveal-delay, 0ms);
+  transform: scale(1.12);
+  transition: transform 1.15s var(--ease-editorial) var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible .reason-card__media img,
@@ -142,126 +309,111 @@ body {
   transform: scale(1);
 }
 
-/* 3. Modern Section Heading Choreography (Expanding Underline + Wide Eyebrow)
+/* 4. Section Heading Brushed-Silver Line Sweep & Wide Eyebrow
    -------------------------------------------------------------------------- */
 .section-header .section-en {
   opacity: 0;
-  letter-spacing: 0.14em;
-  transform: translate3d(0, 10px, 0);
+  letter-spacing: 0.12em;
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 0.65s var(--ease-calm),
-    letter-spacing 0.85s var(--ease-calm),
-    transform 0.65s var(--ease-calm);
+    opacity 0.75s var(--ease-editorial),
+    letter-spacing 1s var(--ease-editorial),
+    transform 0.75s var(--ease-editorial);
 }
 
 .section-header.is-visible .section-en {
   opacity: 1;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.3em;
   transform: translate3d(0, 0, 0);
 }
 
-.section-header .section-title::after {
-  width: 56px;
-  background-color: var(--color-black);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.8s var(--ease-calm) 0.18s;
-}
-
-.section-header.is-visible .section-title::after {
-  transform: scaleX(1);
-}
-
-.reservation .section-header .section-title::after,
+.section-header .section-title::after,
 .reservation .section-title::after {
-  width: 56px;
-  background-color: var(--color-silver);
+  width: 68px;
+  height: 2px;
+  background: var(--silver-metallic);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 0.8s var(--ease-calm) 0.18s;
+  transition: transform 0.95s var(--ease-editorial) 0.2s;
 }
 
+.section-header--split .section-title::after,
+.section-header--left .section-title::after {
+  transform-origin: left center;
+}
+
+.section-header.is-visible .section-title::after,
 .reservation-box.is-visible .section-title::after {
   transform: scaleX(1);
 }
 
-/* 4. Tactile Hover & Tap Micro-Interactions
+/* 5. Tactile Hover & Tap Micro-Interactions
    -------------------------------------------------------------------------- */
-/* Photo gentle zoom on hover */
 .reason-card:hover .reason-card__media img,
 .reason-feature:hover .reason-card__media img,
 .step-card:hover .step-card__media img,
 .instructor-card:hover .instructor-card__photo img {
-  transform: scale(1.055);
+  transform: scale(1.06);
   transition-delay: 0ms;
-  transition-duration: 0.6s;
+  transition-duration: 0.65s;
 }
 
 .entrance-card__media {
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-arch);
 }
 
 .entrance-card__img {
-  transition: transform 0.6s var(--ease-calm);
+  transition: transform 0.65s var(--ease-calm);
 }
 
 .entrance-card:hover .entrance-card__img {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
-/* Pricing & Trial cards: richer elevation + floating hover */
 .price-card {
   position: relative;
-  box-shadow:
-    0 8px 26px rgba(17, 17, 17, 0.06),
-    0 1px 3px rgba(17, 17, 17, 0.04);
+  box-shadow: var(--shadow-card);
   transition:
-    transform 0.35s var(--ease-calm),
-    box-shadow 0.35s var(--ease-calm),
-    border-color 0.35s var(--ease-calm);
+    transform 0.38s var(--ease-editorial),
+    box-shadow 0.38s var(--ease-editorial),
+    border-color 0.38s var(--ease-editorial);
 }
 
 .price-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-7px);
   border-color: var(--color-silver-dark);
-  box-shadow:
-    0 18px 40px rgba(17, 17, 17, 0.11),
-    0 4px 12px rgba(17, 17, 17, 0.05);
+  box-shadow: 0 22px 48px rgba(18, 20, 22, 0.13);
 }
 
 .trial-highlight {
-  box-shadow:
-    0 12px 34px rgba(17, 17, 17, 0.09),
-    0 2px 6px rgba(17, 17, 17, 0.04);
+  box-shadow: var(--shadow-soft);
   transition:
-    transform 0.35s var(--ease-calm),
-    box-shadow 0.35s var(--ease-calm);
+    transform 0.38s var(--ease-editorial),
+    box-shadow 0.38s var(--ease-editorial);
 }
 
 .trial-highlight:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 20px 44px rgba(17, 17, 17, 0.14),
-    0 4px 12px rgba(17, 17, 17, 0.06);
+  transform: translateY(-5px);
+  box-shadow: 0 26px 56px rgba(18, 20, 22, 0.16);
 }
 
 .step-card,
 .instructor-card {
   transition:
-    transform 0.35s var(--ease-calm),
-    box-shadow 0.35s var(--ease-calm),
-    border-color 0.35s var(--ease-calm);
+    transform 0.38s var(--ease-editorial),
+    box-shadow 0.38s var(--ease-editorial),
+    border-color 0.38s var(--ease-editorial);
 }
 
 .step-card:hover,
 .instructor-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 36px rgba(17, 17, 17, 0.09);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgba(18, 20, 22, 0.11);
   border-color: var(--color-silver);
 }
 
-/* Buttons: subtle sheen sweep + elevation + tactile tap press */
+/* Buttons: Brushed-Silver Sheen Sweep + Elevation + Tactile Tap */
 .btn {
   position: relative;
   overflow: hidden;
@@ -272,21 +424,21 @@ body {
   content: "";
   position: absolute;
   top: 0;
-  left: -120%;
-  width: 60%;
+  left: -130%;
+  width: 65%;
   height: 100%;
   background: linear-gradient(
     105deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.24) 50%,
     transparent 100%
   );
-  transition: left 0.6s var(--ease-calm);
+  transition: left 0.65s var(--ease-editorial);
   pointer-events: none;
 }
 
 .btn:hover::before {
-  left: 130%;
+  left: 135%;
 }
 
 .btn:hover {
@@ -294,27 +446,26 @@ body {
 }
 
 .btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.97);
   transition-duration: 0.1s;
 }
 
 .btn--primary:hover {
-  background-color: #26282b;
-  border-color: #26282b;
-  box-shadow: 0 14px 30px rgba(17, 17, 17, 0.24);
+  background-color: #2b2f34;
+  border-color: var(--color-silver);
+  box-shadow: 0 16px 34px rgba(18, 20, 22, 0.26);
 }
 
 .btn--light:hover {
-  background-color: #f2f3f5;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  background-color: #f0f2f5;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
 }
 
 .mobile-fixed-cta__line,
 .mobile-fixed-cta__tel {
   transition:
     transform 0.18s var(--ease-calm),
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -323,22 +474,30 @@ body {
   transform: scale(0.97);
 }
 
-.mobile-fixed-cta__line:active {
-  background-color: #2a2b2e;
-}
-
 /* 6. Accessibility: Respect Reduced Motion Preferences
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   body,
   .hero-photo-frame img,
-  .hero-stagger {
+  .title-line-inner,
+  .hero-silver-rule,
+  .hero-stagger,
+  .hero-botanical-inset,
+  .hero-scroll-cue__line {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
 
+  .hero-petals,
+  .scroll-progress,
+  .btn::before {
+    display: none !important;
+  }
+
   .reveal,
+  .reveal.reveal--left,
+  .reveal.reveal--right,
   .reveal .reason-card__media img,
   .reveal .step-card__media img,
   .reveal .instructor-card__photo img,
@@ -351,12 +510,7 @@ body {
   }
 
   .section-header .section-en {
-    letter-spacing: 0.24em !important;
-  }
-
-  .btn::before,
-  .scroll-progress {
-    display: none;
+    letter-spacing: 0.26em !important;
   }
 
   .btn:hover,

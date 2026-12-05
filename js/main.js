@@ -105,7 +105,7 @@
   staggerContainers.forEach(function (container) {
     const items = container.querySelectorAll(":scope > .reveal");
     items.forEach(function (item, index) {
-      item.style.setProperty("--reveal-delay", index * 110 + "ms");
+      item.style.setProperty("--reveal-delay", index * 130 + "ms");
     });
   });
 
@@ -125,8 +125,8 @@
         });
       },
       {
-        rootMargin: "0px 0px -6% 0px",
-        threshold: 0.1,
+        rootMargin: "0px 0px -10% 0px",
+        threshold: 0.12,
       }
     );
 

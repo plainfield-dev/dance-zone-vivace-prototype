@@ -1,7 +1,8 @@
 /**
- * Dance zone VIVACE — Refined Interactive Motion & UX
- * Handles: scroll progress hairline, header shadow, mobile menu drawer,
- * smooth scroll, staggered scroll-triggered reveals, and FAQ accordions.
+ * Dance zone VIVACE — Two-Layer Motion & Interactive UX
+ * Handles: gleaming silver scroll progress bar, live scroll parallax,
+ * header state, mobile menu drawer, smooth anchor scroll,
+ * staggered curtain-mask scroll reveals, and accessible FAQ accordions.
  */
 
 (function () {
@@ -11,26 +12,49 @@
   const progressBar = document.getElementById("scroll-progress-bar");
   const menuToggle = document.getElementById("menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
+  const ghostNums = document.querySelectorAll(".section-num-bg");
+  const heroPhotoFrame = document.querySelector(".hero-photo-frame");
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  // 1. Header shadow + top scroll progress hairline (rAF throttled)
+  // 1. Header shadow + gleaming silver progress bar + live scroll parallax (rAF)
   let scrollTicking = false;
 
   function handleScrollFrame() {
     scrollTicking = false;
     const scrollY = window.scrollY;
+    const vh = window.innerHeight;
 
     if (header) {
       header.classList.toggle("is-scrolled", scrollY > 12);
     }
 
-    if (progressBar && !prefersReducedMotion) {
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 0;
+    if (prefersReducedMotion) return;
+
+    if (progressBar) {
+      const scrollable = document.documentElement.scrollHeight - vh;
+      const ratio =
+        scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 0;
       progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+
+    // Gentle parallax drift on Hero photo frame while near top
+    if (heroPhotoFrame && scrollY < vh * 1.2) {
+      const heroShift = Math.min(28, scrollY * 0.045);
+      heroPhotoFrame.style.transform =
+        "translate3d(0, " + heroShift.toFixed(1) + "px, 0)";
+    }
+
+    // Organic parallax drift on oversized section ghost numerals (01-06)
+    for (let i = 0; i < ghostNums.length; i++) {
+      const el = ghostNums[i];
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom > -80 && rect.top < vh + 80) {
+        const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+        const shiftY = centerOffset * -28;
+        el.style.transform = "translate3d(0, " + shiftY.toFixed(1) + "px, 0)";
+      }
     }
   }
 
@@ -98,14 +122,14 @@
     });
   });
 
-  // 4. Staggered Scroll-Reveal (IntersectionObserver, once-only)
+  // 4. Staggered Curtain-Mask & Glide Scroll-Reveal (IntersectionObserver)
   const staggerContainers = document.querySelectorAll(
     ".reason-duo, .pricing-grid, .flow-steps, .instructors-grid, .access-grid"
   );
   staggerContainers.forEach(function (container) {
     const items = container.querySelectorAll(":scope > .reveal");
     items.forEach(function (item, index) {
-      item.style.setProperty("--reveal-delay", index * 130 + "ms");
+      item.style.setProperty("--reveal-delay", index * 150 + "ms");
     });
   });
 
@@ -125,8 +149,8 @@
         });
       },
       {
-        rootMargin: "0px 0px -10% 0px",
-        threshold: 0.12,
+        rootMargin: "0px 0px -8% 0px",
+        threshold: 0.1,
       }
     );
 

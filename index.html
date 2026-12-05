@@ -75,7 +75,13 @@
   </script>
 </head>
 <body id="top">
-  <!-- Subtle Monochrome Scroll Progress Bar -->
+  <!-- Opening Silver-Mist Veil (Non-Blocking First-Paint Reveal) -->
+  <div class="opening-veil" aria-hidden="true"></div>
+
+  <!-- Full-Page Ambient Floating Botanical Petals, Leaves & Silver Sparks -->
+  <canvas class="botanical-canvas" id="botanical-canvas" aria-hidden="true"></canvas>
+
+  <!-- Gleaming Brushed-Silver Scroll Progress Bar -->
   <div class="scroll-progress" aria-hidden="true">
     <span class="scroll-progress__bar" id="scroll-progress-bar"></span>
   </div>
@@ -1135,6 +1141,7 @@
     </a>
   </div>
 
+  <script src="js/botanical.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

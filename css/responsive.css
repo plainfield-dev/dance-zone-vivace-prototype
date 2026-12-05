@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Responsive Styles — Tablet & Smartphone (375px iPhone optimized)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .nav-list {
+    gap: 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.875rem;
+  }
+
+  .hero-grid {
+    gap: 2.5rem;
+  }
+
+  .hero-caption-card {
+    left: 1rem;
+    bottom: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .hero-photo-frame {
+    aspect-ratio: 4 / 3;
+    max-height: 440px;
+  }
+
+  .trial-highlight {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .flow-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .instructors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .access-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 68px;
+    --text-base: 1rem;       /* 16px — crisp & legible on mobile */
+    --text-md: 1.125rem;     /* 18px */
+    --text-lg: 1.25rem;      /* 20px */
+    --text-xl: 1.5rem;       /* 24px */
+    --text-2xl: 1.75rem;     /* 28px */
+  }
+
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .container {
+    padding-inline: 20px;
+  }
+
+  .header-inner {
+    padding-inline: 16px;
+  }
+
+  .brand-logo {
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 1.125rem;
+  }
+
+  .hero {
+    padding-top: calc(var(--header-height) + 1.25rem);
+    padding-bottom: 3rem;
+  }
+
+  .hero-photo-frame {
+    aspect-ratio: 4 / 4.2;
+  }
+
+  .hero-photo-frame img {
+    object-position: center 15%;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-credentials {
+    padding: 1rem 1.125rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-caption-card {
+    position: static;
+    margin-top: 0.75rem;
+    box-shadow: none;
+  }
+
+  .reasons-grid,
+  .pricing-grid,
+  .trial-prep-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .reason-card__body,
+  .price-card {
+    padding: 1.5rem;
+  }
+
+  .trial-highlight {
+    padding: 1.5rem;
+  }
+
+  .trial-highlight__price-box .btn {
+    width: 100%;
+  }
+
+  .access-dl {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+
+  .access-dl dt {
+    margin-top: 0.85rem;
+  }
+
+  .access-dl dt:first-child {
+    margin-top: 0;
+  }
+
+  .entrance-card {
+    grid-template-columns: 1fr;
+  }
+
+  .entrance-card__img {
+    width: 100%;
+    height: 200px;
+  }
+
+  .reservation-box {
+    padding: 2rem 1.25rem;
+  }
+
+  .reservation-cta-group .btn {
+    width: 100%;
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .faq-panel__inner {
+    padding-left: 0.5rem;
+  }
+
+  /* Fixed Mobile Bottom Booking Bar */
+  .mobile-fixed-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    padding: 0.625rem 14px calc(0.625rem + env(safe-area-inset-bottom, 0px));
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--color-silver-light);
+    box-shadow: var(--shadow-sticky);
+  }
+
+  .mobile-fixed-cta__line {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0.65rem 1rem;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    border-radius: var(--radius-sm);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-fixed-cta__tel {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    min-height: 52px;
+    padding: 0.35rem 0.65rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-silver);
+    border-radius: var(--radius-sm);
+    color: var(--color-black);
+    font-size: 0.75rem;
+    font-weight: 600;
+    gap: 0.15rem;
+  }
+
+  .mobile-fixed-cta__tel svg {
+    width: 18px;
+    height: 18px;
+  }
+}

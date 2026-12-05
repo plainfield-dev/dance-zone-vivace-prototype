@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Design Tokens — Dance zone VIVACE
+   Monochrome + Silver editorial palette, generous readable typography
+   ========================================================================== */
+
+:root {
+  /* Color Palette: White, Black, Gray, Silver */
+  --color-white: #ffffff;
+  --color-surface: #f7f7f6;
+  --color-surface-alt: #f0f0ee;
+  --color-silver-light: #e5e6e8;
+  --color-silver: #c4c6ca;
+  --color-silver-dark: #8e9299;
+  --color-muted: #52555a;
+  --color-ink: #1e1f21;
+  --color-black: #111111;
+
+  /* Minimal functional accent (LINE brand recognition only) */
+  --color-line: #06c755;
+  --color-line-hover: #05b34c;
+
+  /* Typography */
+  --font-serif: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-en: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
+  /* Generous, legible scale (primary readers: 50s-70s women) */
+  --text-xs: 0.875rem;      /* 14px — minimum size for notes */
+  --text-sm: 0.9375rem;     /* 15px */
+  --text-base: 1.0625rem;   /* 17px — comfortable body copy */
+  --text-md: 1.1875rem;     /* 19px */
+  --text-lg: 1.375rem;      /* 22px */
+  --text-xl: 1.75rem;       /* 28px */
+  --text-2xl: 2.25rem;      /* 36px */
+  --text-hero: clamp(2.125rem, 4.4vw, 3.5rem);
+
+  --leading-tight: 1.3;
+  --leading-normal: 1.65;
+  --leading-relaxed: 1.9;
+
+  /* Layout & Spacing */
+  --container-max: 1120px;
+  --container-narrow: 860px;
+  --header-height: 76px;
+  --space-section: clamp(4.5rem, 8vw, 7rem);
+
+  /* Radii & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 8px 30px rgba(17, 17, 17, 0.06);
+  --shadow-card: 0 4px 18px rgba(17, 17, 17, 0.05);
+  --shadow-sticky: 0 -4px 20px rgba(17, 17, 17, 0.1);
+
+  /* Quiet Motion */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.25s;
+  --duration-calm: 0.7s;
+}
